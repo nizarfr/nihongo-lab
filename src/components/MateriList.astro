@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, isoDate, topikLabel } from '../lib/materi';
+
+interface Props {
+  articles: CollectionEntry<'materi'>[];
+  level?: 2 | 3;
+}
+
+const { articles, level = 2 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+---
+
+{
+  articles.length === 0 ? (
+    <p class="empty">Belum ada materi.</p>
+  ) : (
+    <ol class="materi-list">
+      {articles.map((article) => (
+        <li>
+          <a href={`/materi/${article.id}/`}>
+            <p class="meta">
+              {article.data.contoh && <span class="badge">Contoh konten</span>}
+              <span>{topikLabel[article.data.topik]}</span>
+              <time datetime={isoDate(article.data.pubDate)}>{formatDate(article.data.pubDate)}</time>
+            </p>
+            <Heading>{article.data.title}</Heading>
+            <p class="excerpt">{article.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+}

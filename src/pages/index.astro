@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import MateriList from '../components/MateriList.astro';
+import { byDateDesc } from '../lib/materi';
+
+const articles = (await getCollection('materi')).sort(byDateDesc);
+const latest = articles.slice(0, 3);
+const vokal = articles.find((article) => article.id === 'lima-vokal-hiragana');
+const VowelTag = vokal ? 'a' : 'div';
+---
+
+<Base
+  title="nihongo lab. — Materi bahasa Jepang gratis"
+  description="Materi bahasa Jepang gratis untuk penutur bahasa Indonesia. Untuk pemula, persiapan JLPT, dan yang ingin kerja atau tinggal di Jepang."
+>
+  <section class="hero shell">
+    <div>
+      <p class="kicker">Gratis, dalam bahasa Indonesia</p>
+      <h1>Belajar bahasa Jepang, <span class="h1-rest">pelan-pelan.</span></h1>
+      <p class="lede">
+        Materi gratis, dijelaskan dalam bahasa Indonesia. Untuk pemula, yang sedang persiapan JLPT,
+        dan yang ingin kerja atau tinggal di Jepang.
+      </p>
+      <a class="button" href="/materi/">Mulai belajar</a>
+    </div>
+    <VowelTag
+      class="vowel-card"
+      href={vokal ? `/materi/${vokal.id}/` : undefined}
+      aria-hidden={vokal ? undefined : 'true'}
+    >
+      {vokal && <span class="sr">Baca tulisan: {vokal.data.title}</span>}
+      <ol aria-hidden={vokal ? 'true' : undefined}>
+        <li><span class="jp" lang="ja">あ</span><span class="ro">a</span></li>
+        <li><span class="jp" lang="ja">い</span><span class="ro">i</span></li>
+        <li><span class="jp" lang="ja">う</span><span class="ro">u</span></li>
+        <li><span class="jp" lang="ja">え</span><span class="ro">e</span></li>
+        <li><span class="jp" lang="ja">お</span><span class="ro">o</span></li>
+      </ol>
+      <p class="caption" aria-hidden={vokal ? 'true' : undefined}>
+        <span>Lima vokal hiragana</span>
+        <span class="go">Baca</span>
+      </p>
+    </VowelTag>
+  </section>
+
+  <section class="section" aria-labelledby="untuk-siapa">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">Untuk siapa</p>
+        <h2 id="untuk-siapa">Ditulis untuk tiga kelompok.</h2>
+      </div>
+      <div class="audiences">
+        <article>
+          <p class="num">01</p>
+          <h3>Baru mulai dari nol</h3>
+          <p>Belum hafal hiragana, atau baru bisa menyapa. Bahan dasarnya huruf, kata, dan kalimat pendek.</p>
+        </article>
+        <article>
+          <p class="num">02</p>
+          <h3>Persiapan JLPT</h3>
+          <p>Mau paham dasarnya sebelum latihan soal. Tulisan di sini berupa penjelasan, bukan paket ujian.</p>
+        </article>
+        <article>
+          <p class="num">03</p>
+          <h3>Kerja atau tinggal di Jepang</h3>
+          <p>Butuh bahasa untuk menyapa, bekerja, dan mengurus keperluan sehari-hari.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="yang-dipelajari">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">Yang bisa dipelajari</p>
+        <h2 id="yang-dipelajari">Dari huruf sampai bahasa untuk kerja.</h2>
+        <p class="intro">Bidang yang ditulis di situs ini. Tulisan yang masih contoh ditandai, supaya tidak tertukar dengan materi final.</p>
+      </div>
+      <div class="learn">
+        <div>
+          <p class="jp-label" lang="ja">ひらがな・カタカナ</p>
+          <h3>Hiragana dan katakana</h3>
+          <p class="blurb">Huruf dasar supaya kamu bisa membaca, bukan hanya mengandalkan pendengaran atau romaji.</p>
+        </div>
+        <div>
+          <p class="jp-label" lang="ja">語彙</p>
+          <h3>Kosakata</h3>
+          <p class="blurb">Kata yang dipakai lebih dulu: angka, benda di sekitar, dan cara menyapa.</p>
+        </div>
+        <div>
+          <p class="jp-label" lang="ja">文法</p>
+          <h3>Tata bahasa</h3>
+          <p class="blurb">Pola kalimat pendek, dijelaskan dalam bahasa Indonesia, beserta batasannya.</p>
+        </div>
+        <div>
+          <p class="jp-label">JLPT</p>
+          <h3>Persiapan JLPT</h3>
+          <p class="blurb">Bahan untuk memahami dasar sebelum latihan soal. Bukan kumpulan paket ujian.</p>
+        </div>
+        <div>
+          <p class="jp-label" lang="ja">仕事</p>
+          <h3>Bahasa Jepang untuk kerja</h3>
+          <p class="blurb">Ungkapan yang muncul di tempat kerja dan saat mengurus keperluan sehari-hari.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="materi" aria-labelledby="materi-terbaru">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">Terbaru</p>
+        <div class="title-row">
+          <h2 id="materi-terbaru">Tulisan yang bisa dibaca sekarang.</h2>
+          <a class="text-link" href="/materi/">Semua materi</a>
+        </div>
+        <p class="intro">Yang bertanda contoh konten masih contoh, supaya mudah diganti.</p>
+      </div>
+      <MateriList articles={latest} level={3} />
+    </div>
+  </section>
+</Base>
