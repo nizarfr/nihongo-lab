@@ -1,0 +1,15 @@
+---
+import Wordmark from './Wordmark.astro';
+import { isMateriPath } from '../lib/materi';
+
+const onMateri = isMateriPath(Astro.url.pathname);
+---
+
+<header class="site-header">
+  <div class="shell bar">
+    <Wordmark />
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="/materi/" aria-current={onMateri ? 'page' : undefined}>Materi</a>
+    </nav>
+  </div>
+</header>

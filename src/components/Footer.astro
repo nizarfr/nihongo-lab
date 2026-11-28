@@ -1,0 +1,23 @@
+---
+import Wordmark from './Wordmark.astro';
+import { isMateriPath } from '../lib/materi';
+
+const path = Astro.url.pathname;
+const onHome = path === '/';
+const onMateri = isMateriPath(path);
+---
+
+<footer class="site-footer">
+  <div class="shell foot">
+    <div>
+      <Wordmark />
+      <p>
+        Materi bahasa Jepang gratis untuk penutur bahasa Indonesia. Belum ada kelas berbayar.
+      </p>
+    </div>
+    <nav aria-label="Navigasi bawah">
+      <a href="/" aria-current={onHome ? 'page' : undefined}>Beranda</a>
+      <a href="/materi/" aria-current={onMateri ? 'page' : undefined}>Materi</a>
+    </nav>
+  </div>
+</footer>

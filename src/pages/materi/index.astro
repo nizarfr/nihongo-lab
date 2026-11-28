@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MateriList from '../../components/MateriList.astro';
+import { byDateDesc } from '../../lib/materi';
+
+const articles = (await getCollection('materi')).sort(byDateDesc);
+---
+
+<Base
+  title="Materi — nihongo lab."
+  description="Daftar materi bahasa Jepang gratis dalam bahasa Indonesia. Tulisan contoh ditandai supaya mudah diganti."
+>
+  <div class="page shell">
+    <header class="page-intro">
+      <p class="kicker">Belajar</p>
+      <h1>Materi</h1>
+      <p class="intro">
+        Tulisan pendek dalam bahasa Indonesia. Label contoh konten artinya tulisan itu masih contoh
+        dan akan diganti.
+      </p>
+    </header>
+    <MateriList articles={articles} level={2} />
+  </div>
+</Base>
